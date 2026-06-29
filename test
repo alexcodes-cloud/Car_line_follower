@@ -4,6 +4,7 @@ const int IN2 = 9;
 const int ENB = 3;
 const int IN3 = 10;
 const int IN4 = 11;
+const int LDR = A4;
 
 const int IR_L = A0;
 const int IR_C = A1;
@@ -29,7 +30,13 @@ void loop() {
   int left = digitalRead(IR_L);
   int center = digitalRead(IR_C);
   int right = digitalRead(IR_R);
+  int status = analogRead(LDR);
 
+  while( status  >= 50 ) 
+  {
+    setMotors(0, 0);
+    status = analogRead(LDR);
+  }
   if (left == LOW && center == HIGH && right == LOW) {
     setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
   }
@@ -37,7 +44,6 @@ void loop() {
     setMotors(BASE_SPEED_LEFT , BASE_SPEED_RIGHT / 3); 
   }
   else if (left == LOW && center == LOW && right == HIGH) {
-    // setMotors(0, BASE_SPEED_RIGHT);
     setMotors(BASE_SPEED_LEFT, 0); 
 
   }
@@ -45,13 +51,12 @@ void loop() {
     setMotors(BASE_SPEED_LEFT / 3, BASE_SPEED_RIGHT ); 
   }
   else if (left == HIGH && center == LOW && right == LOW) {
-    // setMotors(BASE_SPEED_LEFT, 0); 
     setMotors(0, BASE_SPEED_RIGHT); 
 
   }
-  // else if (left == HIGH && center == HIGH && right == HIGH) {
-  //   setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
-  // }
+  else if (left == HIGH && center == HIGH && right == HIGH) {
+    setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
+  }
   // else {
   //   setMotors(0, 0);
   // }
