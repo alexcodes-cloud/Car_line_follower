@@ -12,10 +12,17 @@ const int IR_R = A2;
 int BASE_SPEED_LEFT = 150; 
 int BASE_SPEED_RIGHT = 200;
 
-void setup() {
-  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
-  pinMode(ENB, OUTPUT); pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
-  pinMode(IR_L, INPUT); pinMode(IR_C, INPUT); pinMode(IR_R, INPUT);
+void setup() 
+{
+  pinMode(ENA, OUTPUT); 
+  pinMode(IN1, OUTPUT); 
+  pinMode(IN2, OUTPUT);
+  pinMode(ENB, OUTPUT); 
+  pinMode(IN3, OUTPUT); 
+  pinMode(IN4, OUTPUT);
+  pinMode(IR_L, INPUT); 
+  pinMode(IR_C, INPUT); 
+  pinMode(IR_R, INPUT);
 }
 
 void loop() {
@@ -27,23 +34,27 @@ void loop() {
     setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
   }
   else if (left == LOW && center == HIGH && right == HIGH) {
-    setMotors(BASE_SPEED_LEFT / 3, BASE_SPEED_RIGHT); 
+    setMotors(BASE_SPEED_LEFT , BASE_SPEED_RIGHT / 3); 
   }
   else if (left == LOW && center == LOW && right == HIGH) {
-    setMotors(0, BASE_SPEED_RIGHT); 
+    // setMotors(0, BASE_SPEED_RIGHT);
+    setMotors(BASE_SPEED_LEFT, 0); 
+
   }
   else if (left == HIGH && center == HIGH && right == LOW) {
-    setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT / 3); 
+    setMotors(BASE_SPEED_LEFT / 3, BASE_SPEED_RIGHT ); 
   }
   else if (left == HIGH && center == LOW && right == LOW) {
-    setMotors(BASE_SPEED_LEFT, 0); 
+    // setMotors(BASE_SPEED_LEFT, 0); 
+    setMotors(0, BASE_SPEED_RIGHT); 
+
   }
-  else if (left == HIGH && center == HIGH && right == HIGH) {
-    setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
-  }
-  else {
-    setMotors(0, 0);
-  }
+  // else if (left == HIGH && center == HIGH && right == HIGH) {
+  //   setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
+  // }
+  // else {
+  //   setMotors(0, 0);
+  // }
 }
 
 void setMotors(int leftSpeed, int rightSpeed) {
