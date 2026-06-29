@@ -1,14 +1,17 @@
 const int ENA = 5;
 const int IN1 = 8;
 const int IN2 = 9;
-const int ENB = 3;
 const int IN3 = 10;
 const int IN4 = 11;
-const int LDR = A4;
+const int ENB = 3;
 
 const int IR_L = A0;
 const int IR_C = A1;
 const int IR_R = A2;
+const int IR_control = A3;
+
+const int LDR = A4;
+
 
 int BASE_SPEED_LEFT = 150; 
 int BASE_SPEED_RIGHT = 200;
@@ -24,12 +27,14 @@ void setup()
   pinMode(IR_L, INPUT); 
   pinMode(IR_C, INPUT); 
   pinMode(IR_R, INPUT);
+  pinMode(IR_control, INPUT);
 }
 
 void loop() {
   int left = digitalRead(IR_L);
   int center = digitalRead(IR_C);
   int right = digitalRead(IR_R);
+  int control = digitalRead(IR_control);
   int status = analogRead(LDR);
 
   while( status  >= 50 ) 
@@ -37,6 +42,7 @@ void loop() {
     setMotors(0, 0);
     status = analogRead(LDR);
   }
+
   if (left == LOW && center == HIGH && right == LOW) {
     setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
   }
@@ -45,21 +51,26 @@ void loop() {
   }
   else if (left == LOW && center == LOW && right == HIGH) {
     setMotors(BASE_SPEED_LEFT, 0); 
-
   }
   else if (left == HIGH && center == HIGH && right == LOW) {
     setMotors(BASE_SPEED_LEFT / 3, BASE_SPEED_RIGHT ); 
   }
   else if (left == HIGH && center == LOW && right == LOW) {
     setMotors(0, BASE_SPEED_RIGHT); 
-
   }
   else if (left == HIGH && center == HIGH && right == HIGH) {
     setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
   }
-  // else {
-  //   setMotors(0, 0);
-  // }
+  else  if (left == LOW && center == LOW && right == LOW) {
+    if (control == HIGH) {
+      setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
+    }
+    else {
+      setMotors(-BASE_SPEED_LEFT, BASE_SPEED_RIGHT);
+      delay(350);
+       setMotors(0, 0); 
+    }
+  }
 }
 
 void setMotors(int leftSpeed, int rightSpeed) {
