@@ -30,14 +30,14 @@ void setup()
   pinMode(IR_L, INPUT); 
   pinMode(IR_C, INPUT); 
   pinMode(IR_R, INPUT);
-  pinMode(IR_control, INPUT);
+  // pinMode(IR_control, INPUT);
 }
 
 void loop() {
   int left = digitalRead(IR_L);
   int center = digitalRead(IR_C);
   int right = digitalRead(IR_R);
-  int control = digitalRead(IR_control);
+  // int control = digitalRead(IR_control);
   int status = analogRead(LDR);
   // long time = pulseIn(echoPin, HIGH);
 
@@ -68,14 +68,14 @@ void loop() {
   //   setMotors(BASE_SPEED_LEFT , BASE_SPEED_RIGHT); 
   // }
   else  if (left == LOW && center == LOW && right == LOW) {
-    if ( /*  (time > 0 && time < 80) ||*/ control == HIGH ) {
-      setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
-    }
-    else {
+    // if ( /*  (time > 0 && time < 80) ||*/ control == HIGH ) {
+    //   setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
+    // }
+    // else {
       setMotors(-BASE_SPEED_LEFT, BASE_SPEED_RIGHT);
       delay(350);
        setMotors(0, 0); 
-    }
+    // }
   }
 }
 
