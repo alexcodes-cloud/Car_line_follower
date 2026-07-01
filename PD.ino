@@ -19,15 +19,15 @@ int activeIR = 0;
 
 //p
 float P = 0;
-float Kp = 20; 
+float Kp = 80; 
 
 //D
-// float Kd = 30; // kd >>> kp
-// float D = 0;
-// float pdOutput = 0;
+float Kd = 160; // kd >>> kp
+float D = 0;
+float pdOutput = 0;
 
 //speed
-int baseSpeed = 100;
+int baseSpeed = 200;
 int leftSpeed = 0;
 int rightSpeed = 0;
 
@@ -48,21 +48,21 @@ void setup() {
 
 void loop() 
 {
-	// distance = getDistance();
-//   if (distance < 30)
-    //   setMotors(baseSpeed - 10 * (distance - 15), baseSpeed + 10 * (distance - 15));
-//  else
-//   {
+	distance = getDistance();
+  if (distance < 10 && distance > 6)
+      setMotors(leftSpeed, rightSpeed);
+ else
+  {
   	error = getError(); 
   	P = Kp * error;
-//   D = Kd * (error - lastError); 
-//   pdOutput = P + D;
-  	leftSpeed = baseSpeed + P;
-  	rightSpeed = baseSpeed - P;
+  D = Kd * (error - lastError); 
+  pdOutput = P + D;
+  	leftSpeed = baseSpeed + pdOutput;
+  	rightSpeed = baseSpeed - pdOutput;
 
   	setMotors(leftSpeed, rightSpeed);
   	lastError = error;
-	// }
+	}
 }
 
 float getError() 
@@ -104,7 +104,7 @@ void setMotors(int leftSpeed, int rightSpeed) {
   analogWrite(ENB, constrain(rightSpeed, 0, 255));
 }
 
-int getDistance() 
+long getDistance() 
 {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
