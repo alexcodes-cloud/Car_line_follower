@@ -6,8 +6,8 @@ const int IR_PINS[] = {12,A0, A1, A2, A3, 2};
 int weights[] = {-3, -2, -1, 1, 2, 3}; 
 
 // ultrasonic
-const int TRIG_PIN = 6;
-const int ECHO_PIN = 7;	
+const int TRIG_PIN = 7;
+const int ECHO_PIN = 6;	
 long distance = 0;
 long duration = 0;
 
@@ -35,7 +35,7 @@ int rightSpeed = 0;
 void setup() {
 	for(int i=0; i<6; i++) 
 		pinMode(IR_PINS[i], INPUT);
-	pinMode(ENA, OUTPUT); 
+		pinMode(ENA, OUTPUT); 
   	pinMode(IN1, OUTPUT); 
   	pinMode(IN2, OUTPUT);
   	pinMode(IN3, OUTPUT); 
@@ -49,14 +49,14 @@ void setup() {
 void loop() 
 {
 	distance = getDistance();
-  if (distance < 10 && distance > 6)
-      setMotors(leftSpeed, rightSpeed);
+  if (distance < 10 )
+      setMotors(baseSpeed + 10 * (distance - 7), baseSpeed -  10 * (distance - 7));
  else
   {
   	error = getError(); 
   	P = Kp * error;
-  D = Kd * (error - lastError); 
-  pdOutput = P + D;
+  	D = Kd * (error - lastError); 
+  	pdOutput = P + D;
   	leftSpeed = baseSpeed + pdOutput;
   	rightSpeed = baseSpeed - pdOutput;
 
