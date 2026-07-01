@@ -36,27 +36,30 @@ void setup() {
 	for(int i=0; i<6; i++) 
 		pinMode(IR_PINS[i], INPUT);
 	pinMode(ENA, OUTPUT); 
-  	pinMode(IN1, OUTPUT); 
-  	pinMode(IN2, OUTPUT);
-  	pinMode(IN3, OUTPUT); 
-  	pinMode(IN4, OUTPUT);
-  	pinMode(ENB, OUTPUT); 
-  	pinMode(TRIG_PIN, OUTPUT);
-  	pinMode(ECHO_PIN, INPUT);
-  	Serial.begin(9600);
+	pinMode(IN1, OUTPUT); 
+	pinMode(IN2, OUTPUT);
+	pinMode(IN3, OUTPUT); 
+	pinMode(IN4, OUTPUT);
+	pinMode(ENB, OUTPUT); 
+	pinMode(TRIG_PIN, OUTPUT);
+	pinMode(ECHO_PIN, INPUT);
+	Serial.begin(9600);
 }
 
 void loop() 
 {
 	distance = getDistance();
-  if (distance < 10)
-      setMotors(baseSpeed - 10 * (distance - 6), baseSpeed + 10 * (distance - 6));
- else
-  {
+  if (distance < 30){
+      setMotors(baseSpeed + 10 * (distance - 8), baseSpeed - 10 * (distance - 8));
+      setMotors(baseSpeed , baseSpeed );
+
+			// delay(500);
+	}
+  else {
   	error = getError(); 
   	P = Kp * error;
-  D = Kd * (error - lastError); 
-  pdOutput = P + D;
+  	D = Kd * (error - lastError); 
+  	pdOutput = P + D;
   	leftSpeed = baseSpeed + pdOutput;
   	rightSpeed = baseSpeed - pdOutput;
 
