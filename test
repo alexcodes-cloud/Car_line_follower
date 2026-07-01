@@ -1,23 +1,20 @@
-// motor driver
 const int ENA = 5;
 const int IN1 = 8;
 const int IN2 = 9;
 const int IN3 = 10;
 const int IN4 = 11;
 const int ENB = 3;
-// IR 
+
 const int IR_L = A0;
 const int IR_C = A1;
 const int IR_R = A2;
 const int IR_control = A3;
-// LDR 
+
 const int LDR = A4;
-// base speeds motors
+
+
 int BASE_SPEED_LEFT = 150; 
 int BASE_SPEED_RIGHT = 200;
-// Ultrasonic 
-const int trigPin = 7;
-const int echoPin = 6;
 
 void setup() 
 {
@@ -39,13 +36,13 @@ void loop() {
   int right = digitalRead(IR_R);
   int control = digitalRead(IR_control);
   int status = analogRead(LDR);
-  long time = pulseIn(echoPin, HIGH);
 
   while( status  >= 50 ) 
   {
     setMotors(0, 0);
     status = analogRead(LDR);
   }
+
   if (left == LOW && center == HIGH && right == LOW) {
     setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
   }
@@ -64,18 +61,14 @@ void loop() {
   else if (left == HIGH && center == HIGH && right == HIGH) {
     setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
   }
-  else if (left == LOW && center == HIGH && right == HIGH && time > 0 && time < 80 ) {
-    setMotors(BASE_SPEED_LEFT , BASE_SPEED_RIGHT); 
-  }
   else  if (left == LOW && center == LOW && right == LOW) {
-    if ( (time > 0 && time < 80) || control == HIGH ) {
+    if (control == HIGH) {
       setMotors(BASE_SPEED_LEFT, BASE_SPEED_RIGHT); 
     }
     else {
       setMotors(-BASE_SPEED_LEFT, BASE_SPEED_RIGHT);
       delay(350);
-      while (left == LOW && center == LOW && right == LOW)
-        setMotors(0, 0); 
+       setMotors(0, 0); 
     }
   }
 }
