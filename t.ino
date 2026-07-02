@@ -19,12 +19,14 @@ int duration = 0;
 int status = 0;
 
 // int cases[64][2];
-enum mode {lift, right, forword}
+enum mode {lift, right, forword};
+
 struct cases{
 	int lift;
 	int ritgh;
 	mode fun;
-}
+};
+cases robotCases[64] = {};
 
 
 void setup() {
@@ -43,42 +45,19 @@ void setup() {
 
 	for (int i = 0; i < 64; i++)
 	{
-		cases[i][0] = baseSpeed;
-		cases[i][1] = baseSpeed;
+		robotCases[i] = cases{baseSpeed, baseSpeed, 0};
 	}
-
-	cases[0][0] = fastSpeed; 
-	cases[0][1] = fastSpeed;
-
-  cases[1][0] = 0;         
-	cases[1][1] = fastSpeed;
-
-  cases[3][0] = slowSpeed; 
-	cases[3][1] = baseSpeed;
-
-  cases[12][0] = baseSpeed; 
-	cases[12][1] = baseSpeed;
-
-  cases[32][0] = fastSpeed; 
-	cases[32][1] = 0;
-
-  cases[48][0] = baseSpeed; 
-	cases[48][1] = slowSpeed;
-
-  cases[63][0] = baseSpeed; 
-	cases[63][1] = baseSpeed;
-	// 
-	// cases[0] = {fastSpeed,fastSpeed};
-	// cases[1] = {0,fastSpeed};
-	// cases[3] = {slowSpeed,baseSpeed};
-	// // cases[6] = {0,slowSpeed};
-	// cases[12] = {baseSpeed,baseSpeed};
-	// // cases[14] = {baseSpeed,baseSpeed};
-	// // cases[24] = {baseSpeed,baseSpeed};
-	// // cases[28] = {baseSpeed,baseSpeed};
-	// cases[32] = {fastSpeed,0};
-	// cases[48] = {baseSpeed,slowSpeed};
-	// cases[63] = {baseSpeed,baseSpeed};
+	robotCases[0] = cases{fastSpeed,fastSpeed,0};
+	// robotCases[1] = cases{0,fastSpeed};
+	// robotCases[3] = cases{slowSpeed,baseSpeed};
+	// // robotCases[6] = cases{0,slowSpeed};
+	// robotCases[12] = cases{baseSpeed,baseSpeed};
+	// robotCases[14] = cases{baseSpeed,baseSpeed};
+	// robotCases[24] = cases{baseSpeed,baseSpeed};
+	// robotCases[28] = cases{baseSpeed,baseSpeed};
+	// robotCases[32] = cases{fastSpeed,0,0};
+	// robotCases[48] = cases{baseSpeed,slowSpeed};
+	// robotCases[63] = cases{baseSpeed,baseSpeed};
 
 }
 
@@ -97,7 +76,7 @@ void loop()
 		status |= 0b000010;
 	if (digitalRead(IR_PINS[5]))
 		status |= 0b000001;
-	setMotors(cases[status][0], cases[status][1]);
+	// setMotors(cases[status][0], cases[status][1]);
 }
 
 void setMotors(int leftSpeed, int rightSpeed) {
