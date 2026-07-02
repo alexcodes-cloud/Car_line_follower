@@ -62,9 +62,11 @@ void loop()
 		// 	setMotors(0, 0);
 		setMotors(-60, baseSpeed + 60);
     delay(200); 
+		isTiming = false;
   }
   else if (activeIR != 0) 
 	{
+		isTiming = false;
     P = Kp * error;
     D = Kd * (error - lastError); 
     pdOutput = P + D;
@@ -80,7 +82,10 @@ void loop()
     distance = getDistance(); 
     
     if (distance < 30) 
+		{
+			isTiming = false;
       setMotors(baseSpeed - 10 * (distance - 8), baseSpeed + 10 * (distance - 8));
+		}
 		else 
 		{ 
 			if (isTiming == false) {
