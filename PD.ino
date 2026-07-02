@@ -51,7 +51,7 @@ void loop()
 	distance = getDistance();
   if (distance < 30){
       setMotors(baseSpeed + 10 * (distance - 8), baseSpeed - 10 * (distance - 8));
-      setMotors(baseSpeed , baseSpeed );
+    //   setMotors(baseSpeed , baseSpeed );
 
 			// delay(500);
 	}
