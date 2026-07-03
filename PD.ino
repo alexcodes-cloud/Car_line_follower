@@ -11,6 +11,10 @@ const int ECHO_PIN = 6;
 long distance = 0;
 long duration = 0;
 
+// LDR
+const int ldr = A4;
+int status = 0;
+
 //error	
 float error = 0;
 float lastError = 0;
@@ -49,6 +53,7 @@ void setup() {
 	pinMode(ENB, OUTPUT); 
 	pinMode(TRIG_PIN, OUTPUT);
 	pinMode(ECHO_PIN, INPUT);
+  pinMode(ldr, INPUT);
 	Serial.begin(9600);
 }
 
@@ -57,11 +62,22 @@ void loop()
 
 {
 
+  // status = analogRead(ldr);
+  // while(status >= 50)
+  // {
+  //   setMotors(0,0);
+  // status = analogRead(ldr);
+  // }
   error = getError();
-
-
-
-if (isIntersection) 
+  if (activeIR == 6 || activeIR == 5)
+  {
+    setMotors(baseSpeed, baseSpeed);
+    delay(900);
+    setMotors(0, 0);
+    delay(2000);
+    return;
+  }
+  else if (isIntersection) 
   {
     setMotors(-60, baseSpeed + 60); 
     delay(200); 
