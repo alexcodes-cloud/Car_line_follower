@@ -1,9 +1,9 @@
 // --- PINS ---
-const int ENA = 5, IN1 = 8, IN2 = 9, IN3 = 10, IN4 = 11, ENB = 3;
+const int ENA = 3, IN1 = 10, IN2 = 11 , IN3 = 8, IN4 = 9, ENB = 5;
 
 //IR
 const int IR_PINS[] = {12,A0, A1, A2, A3, 2};
-int weights[] = {-30, -20, -10, 10, 20, 30}; 
+int weights[] = {-50, -15, -5, 5, 15, 50}; 
 
 // ultrasonic
 const int TRIG_PIN = 7;
@@ -22,12 +22,12 @@ float P = 0;
 float Kp = 3.5; 
 
 //D
-float Kd = 6; // kd >>> kp
+float Kd = 10; // kd >>> kp
 float D = 0;
 float pdOutput = 0;
 
 //speed
-int baseSpeed = 100;
+int baseSpeed = 130;
 int leftSpeed = 0;
 int rightSpeed = 0;
 
@@ -53,58 +53,85 @@ void setup() {
 }
 
 
-void loop() 
-{
-  error = getError(); 
+void loop()
 
-	if (isIntersection) {
-		// while (stop)
-		// 	setMotors(0, 0);
-		setMotors(-60, baseSpeed + 60);
+{
+
+  error = getError();
+
+
+
+if (isIntersection) 
+  {
+    setMotors(-60, baseSpeed + 60); 
     delay(200); 
-		isTiming = false;
+    isTiming = false;
   }
-  else if (activeIR != 0) 
-	{
-		isTiming = false;
-    P = Kp * error;
-    D = Kd * (error - lastError); 
-    pdOutput = P + D;
-    
-    leftSpeed = baseSpeed + pdOutput;
-    rightSpeed = baseSpeed - pdOutput;
-    setMotors(leftSpeed, rightSpeed);
-    
-    lastError = error; 
-  }
-  else 
-	{
-    distance = getDistance(); 
-    
-    if (distance < 30) 
-		{
-			isTiming = false;
-      setMotors(baseSpeed - 10 * (distance - 8), baseSpeed + 10 * (distance - 8));
-		}
-		else 
-		{ 
-			if (isTiming == false) {
-        lostLineTime = millis();
-        isTiming = true;
-      }
-      if (millis() - lostLineTime > 1500) {
-        setMotors(0, 0); 
-        while (true) {}
-      }
-    	if (lastError >= -15 && lastError <= 15) 
-      	setMotors(baseSpeed, baseSpeed); 
-    	else if (lastError < -15) 
-      	setMotors(0, baseSpeed); 
-    	else 
-      	setMotors(baseSpeed, 0); 
-    }
-  }
+
+else if (activeIR != 0)
+
+{
+
+  isTiming = false;
+  P = Kp * error;
+  D = Kd * (error - lastError);
+  pdOutput = P + D;
+  leftSpeed = baseSpeed + pdOutput;
+  rightSpeed = baseSpeed - pdOutput;
+  setMotors(leftSpeed, rightSpeed);
+  lastError = error;
+
 }
+
+else
+
+{
+
+  distance = getDistance();
+
+
+  if (distance < 12)
+  {
+    isTiming = false;
+    setMotors(baseSpeed - 5 * (distance - 12), baseSpeed + 5 * (distance - 12));
+
+  }
+
+  else
+
+  {
+
+// if (isTiming == false) {
+
+// lostLineTime = millis();
+
+// isTiming = true;
+
+// }
+
+// if (millis() - lostLineTime > 1500) {
+
+// setMotors(0, 0);
+
+// while (true) {}
+
+// }
+
+  // if (lastError >= -15 && lastError <= 15)
+  //   setMotors(baseSpeed, baseSpeed);
+
+  // else if (lastError < -15)
+  //   setMotors(0, baseSpeed);
+  // else
+  // setMotors(baseSpeed, 0);
+
+  }
+
+}
+
+}
+
+
 
 float getError() 
 {
