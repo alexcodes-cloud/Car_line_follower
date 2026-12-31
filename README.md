@@ -16,26 +16,35 @@ It uses six infrared sensors and a **PD controller**, so the car corrects its di
 4. **Moves along an obstacle.** If there is no line and the ultrasonic sensor sees an object closer than 20 cm, the car stays beside it until it finds the line again. It does this once per run.
 5. **Stops at the end.** When five or six sensors see black, the car moves forward, waits 5 seconds, turns, and stops.
 
-## Hardware
+## What we used
 
 <img src="images/parts.jpg" alt="Box with the car parts: Arduino Uno, motor driver, sensor boards, motors and wheels" width="380">
 
-- Arduino Uno
-- L298N motor driver
-- Two DC gear motors with wheels, and a caster wheel
-- Wooden chassis
-- Battery holder
+### Parts
 
-### Sensors
-
-The car uses two types of sensors to drive:
-
-| Sensor | Quantity | Role |
+| Part | Quantity | Role |
 |---|---|---|
-| Infrared | 6 | See the black line under the car |
-| Ultrasonic | 1 | Measures the distance to an obstacle beside the car |
+| Arduino Uno | 1 | Runs the code and controls the car |
+| L298N motor driver | 1 | Gives power to the motors and sets their speed and direction |
+| DC gear motor | 2 | Turn the left and right wheels |
+| Wheel | 2 | Move the car |
+| Caster wheel | 1 | Supports the car and turns freely |
+| Infrared sensor | 6 | See the black line under the car |
+| Ultrasonic sensor (HC-SR04) | 1 | Measures the distance to an obstacle beside the car |
+| Light sensor (LDR) | 1 | Detects the lamp that starts the car |
+| Wooden chassis | 1 | Holds all the parts |
+| Sensor bar | 1 | Holds the infrared sensors at the front |
+| Battery holder with batteries | 1 | Powers the car |
+| Jumper wires | Several | Connect the parts |
+| Black tape | - | Holds the sensors in place |
+| USB cable | 1 | Uploads the code from the computer |
 
-A small light sensor (LDR) is used only at the beginning: the car starts when the lamp is detected.
+The car uses two types of sensors to drive: **infrared** and **ultrasonic**. The light sensor is used only at the start.
+
+### Software
+
+- [Arduino IDE](https://www.arduino.cc/en/software), to write and upload the code
+- NewPing library, to read the ultrasonic sensor
 
 ## How we connected it
 
