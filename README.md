@@ -41,6 +41,8 @@ A small light sensor (LDR) is used only at the beginning: the car starts when th
 
 ![Wiring between the sensors, the Arduino, the motor driver and the motors](images/wiring.svg)
 
+*The signal wires match the pins in `winer.ino`. The power wires show the usual way to connect these modules.*
+
 1. **Infrared sensors:** the output of each sensor goes to its own Arduino pin.
 2. **Ultrasonic sensor:** `TRIG` goes to pin 7 and `ECHO` goes to pin 6.
 3. **Light sensor:** its signal goes to pin A4.
