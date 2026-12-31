@@ -37,35 +37,33 @@ The car uses two types of sensors to drive:
 
 A small light sensor (LDR) is used only at the beginning: the car starts when the lamp is detected.
 
-## How we built it
-
-**1. Test the sensors on a breadboard.** We first connected infrared sensors and an ultrasonic sensor to the Arduino. The screen and the servo motor in this photo are not used by the final code.
-
-<img src="images/first-test.jpg" alt="Infrared sensors, ultrasonic sensor, screen and servo connected to an Arduino on breadboards" width="640">
-
-**2. Assemble the car.** The motors, the boards and the battery are on the chassis, with the sensor bar at the front. This early version had four infrared sensors.
-
-<img src="images/car-front.jpg" alt="Front view of the car with four infrared sensors" width="380">
-
-**3. Add two more sensors.** One infrared sensor on each end of the bar helps the car see sharp turns.
-
-<img src="images/sensors.jpg" alt="Sensor bar with six infrared sensors above a black line" width="640">
-
-**4. Test on the track.**
-
-<img src="images/car-top.jpg" alt="Top view of the car following the line" width="380">
-
-### Wiring
+## How we connected it
 
 ![Wiring between the sensors, the Arduino, the motor driver and the motors](images/wiring.svg)
 
+1. **Infrared sensors:** the output of each sensor goes to its own Arduino pin.
+2. **Ultrasonic sensor:** `TRIG` goes to pin 7 and `ECHO` goes to pin 6.
+3. **Light sensor:** its signal goes to pin A4.
+4. **Motor driver:** six Arduino pins control the L298N. `ENA` and `ENB` set the speed, and `IN1` to `IN4` set the direction.
+5. **Motors:** each motor is connected to one output of the L298N.
+
 | Part | Arduino pins |
 |---|---|
+| Infrared sensors, left to right | 12, A0, A1, A2, A3, 2 |
+| Ultrasonic sensor | `TRIG` 7, `ECHO` 6 |
+| Light sensor | A4 |
 | Left motor | `ENA` 3, `IN1` 10, `IN2` 11 |
 | Right motor | `ENB` 5, `IN3` 8, `IN4` 9 |
-| Infrared sensors, left to right | 12, A0, A1, A2, A3, 2 |
-| Ultrasonic sensor | Trigger 7, echo 6 |
-| Light sensor | A4 |
+
+### Sensor bar
+
+The six infrared sensors are at the front, just above the floor. The two outer sensors help the car see sharp turns.
+
+<img src="images/sensors.jpg" alt="Sensor bar with six infrared sensors above a black line" width="640">
+
+### The car on the track
+
+<img src="images/car-top.jpg" alt="Top view of the car following the line" width="380">
 
 ## Upload the code
 
